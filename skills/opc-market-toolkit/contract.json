@@ -1,0 +1,165 @@
+{
+  "contract_version": "2.0.0",
+  "package": "opc-market-insight-team",
+  "toolkit": "opc-market-toolkit",
+  "note": "本文件是 OPC市场立项团的机器可读单一真源。权重、阈值、闸门、阶段、模板字段、状态字段、术语、规则编号只在此登记；实现与文档从本文件派生，禁止双写。改动本文件必须同轮补一条门禁判据。",
+  "zero_dependency": true,
+  "python_min": "3.9",
+  "placeholders": [
+    {"name": "${OPC_INSTALL_DIR}", "kind": "platform", "purpose": "平台导入时确定，不需手工配置"},
+    {"name": "${CODEBUDDY_SKILL_DIR}", "kind": "platform_injected", "purpose": "运行时定位 market_score.py"}
+  ],
+  "scoring": {
+    "demand_dims": [
+      {"key": "market", "label": "市场空间", "weight": 0.25, "overridable": true},
+      {"key": "pain", "label": "痛点强度", "weight": 0.30, "overridable": true},
+      {"key": "gap", "label": "竞争空隙", "weight": 0.25, "overridable": true},
+      {"key": "willingness", "label": "付费意愿", "weight": 0.20, "overridable": true}
+    ],
+    "feas_dims": [
+      {"key": "marketSize", "label": "市场体量", "weight": 0.30},
+      {"key": "competitionFriend", "label": "竞争友好度", "weight": 0.25},
+      {"key": "profit", "label": "盈利潜力", "weight": 0.15},
+      {"key": "resourceMatch", "label": "资源匹配度", "weight": 0.20},
+      {"key": "growth", "label": "增长趋势", "weight": 0.10},
+      {"key": "risk", "label": "风险可控度", "weight": 0.10}
+    ],
+    "scale": {"min": 1, "max": 5, "step": "integer_or_float"},
+    "block_weights": {"demand": 0.45, "feas": 0.55},
+    "grades": [{"key": "S", "min": 4.0}, {"key": "A", "min": 3.3}, {"key": "B", "min": 2.6}, {"key": "C", "min": 0}],
+    "gate": {
+      "threshold": 2,
+      "trigger_dims": ["resourceMatch", "marketSize", "risk"],
+      "action": "S/A 封顶至 B；若原等级已低于 B 则如实标注「闸门触发(等级未变)」"
+    },
+    "incomplete_policy": "缺任一整块或块内维度不全即标「未评估」，不参与分级与排名（消除假绿）",
+    "sensitivity": "对 10 个维度各自 -1 后重算综合分",
+    "feas_locked": true,
+    "feas_locked_reason": "可行性六维口径与权重锁定对齐 OPC 商业设计六维利基评分，不提供覆盖参数"
+  },
+  "phases": [
+    {
+      "id": "P0", "name": "诊断与路由", "owner": "opc-market-insight-team-team-lead",
+      "input": ["用户口述方向", "已知约束"],
+      "output": ["p0-task-brief.md", "Workflow 路由结论"],
+      "exit_gate": "已判定方向类型（模糊/待验证/待突围）、已选定 Workflow A–D 或 WF-1 让渡、已回述编排计划、已建立 run 目录与 STATUS.md"
+    },
+    {
+      "id": "P1", "name": "证据底盘", "owner": "opc-knowledge-curator",
+      "input": ["p0-task-brief.md", "用户会话内提供的资料（口述/上传/粘贴）"],
+      "output": ["p1-evidence-chassis.md", "[E#] 证据编号表"],
+      "exit_gate": "每条证据标注来源类别且来源标注非空，无法证实的相关判断标「待验证-假设」不得虚构；证据编号连续且可反查；整体置信度已标注"
+    },
+    {
+      "id": "P2", "name": "用户识别", "owner": "opc-user-researcher",
+      "input": ["p0-task-brief.md", "p1-evidence-chassis.md"],
+      "output": ["p2-user-persona.md"],
+      "exit_gate": "人群可描述可触达、需求刚性分级、7 天触达渠道、证据来源四类分层齐全"
+    },
+    {
+      "id": "P3", "name": "痛点与竞争", "owner": "opc-pain-miner + opc-competition-analyst",
+      "input": ["p1-evidence-chassis.md", "p2-user-persona.md"],
+      "output": ["p3-pain-matrix.md", "p3-competition-map.md"],
+      "exit_gate": "痛点含真/伪判定与验证状态；竞品含四类玩家与空白象限；仅推断项标「待验证-假设」"
+    },
+    {
+      "id": "P4", "name": "机会发现与打分", "owner": "opc-opportunity-scout",
+      "input": ["p2-user-persona.md", "p3-pain-matrix.md", "p3-competition-map.md", "p1-evidence-chassis.md"],
+      "output": ["p4-opportunity-scorecard.md", "p4-score-output.txt", "p4-score-result.json"],
+      "exit_gate": "10 个维度均有来源；market_score.py 实跑 exit 0；未评估机会单列不排名；闸门触发如实标注；可行性缺依据走 WF-2/3"
+    },
+    {
+      "id": "P5", "name": "汇编与证据闸门", "owner": "opc-market-insight-team-team-lead",
+      "input": ["p1…p4 全部产物"],
+      "output": ["市场需求与机会分析报告.md", "立项建议卡", "假设与缺口总表"],
+      "exit_gate": "逐条按 [E#] 复核证据；唯一推荐 + 7 天验证；假设与缺口总表覆盖全部待验证项；证据闸门只判不改、退回最多 2 轮；免责声明必附"
+    }
+  ],
+  "workflows": {
+    "A": "完整分析（默认）：P0→P1→P2+P3→P4→P5",
+    "B": "单点深挖：P0(轻量)→单成员→P5",
+    "C": "竞争专项：P0→P1(轻量)→P3→P5",
+    "D": "机会打分立项：P0→P1→P4→P5"
+  },
+  "templates": [
+    {"file": "templates/evidence-chassis.md", "owner": "opc-knowledge-curator", "required_sections": ["资产核对", "证据编号", "整体置信度"]},
+    {"file": "templates/user-persona.md", "owner": "opc-user-researcher", "required_sections": ["人群名称", "需求刚性", "证据来源", "我的结论"]},
+    {"file": "templates/pain-matrix.md", "owner": "opc-pain-miner", "required_sections": ["验证状态", "伪需求判定", "我的结论"]},
+    {"file": "templates/competition-map.md", "owner": "opc-competition-analyst", "required_sections": ["对手类型", "我的结论"]},
+    {"file": "templates/opportunity-scorecard.md", "owner": "opc-opportunity-scout", "required_sections": ["需求吸引力", "可行性", "闸门结论", "我的结论"]},
+    {"file": "templates/assumption-gap-register.md", "owner": "opc-market-insight-team-team-lead", "required_sections": ["待验证-假设", "证据缺口", "补齐动作", "整体置信度"]},
+    {"file": "templates/report-template.md", "owner": "opc-market-insight-team-team-lead", "required_sections": ["一句话结论", "机会清单与双块打分", "假设与缺口总表", "立项建议卡", "证据底盘", "免责声明"]}
+  ],
+  "status": {
+    "file": "STATUS.md",
+    "fields": ["run_id", "stage", "status", "last_completed_stage", "next_stage", "mode", "resume_from", "artifacts_manifest"],
+    "enums": ["completed", "returned", "truncated", "interrupted", "pending"],
+    "mode_enums": ["active", "degraded"],
+    "invariant": "next_stage == last_completed_stage + 1，否则判红",
+    "resume_rule": "回切只读 STATUS.md，不依赖会话记忆；取最深已完成阶段为断点"
+  },
+  "terminology": [
+    {"term": "需求吸引力", "alias_deprecated": ["需求块评分"], "note": "4 维加权，权重可覆盖"},
+    {"term": "OPC 承载可行性", "alias_deprecated": ["可行性块"], "note": "6 维加权，权重锁定"},
+    {"term": "可行性闸门", "note": "触发时 S/A 封顶 B，不等于结论被否决"},
+    {"term": "待验证-假设", "note": "仅由合理推断支撑的结论标记，禁止自创第四态"},
+    {"term": "未评估", "note": "缺块或块内维度不全，不参与分级与排名"},
+    {"term": "放行", "note": "一次决策动作"},
+    {"term": "通过", "note": "一条判据的布尔结果"}
+  ],
+  "rules_registry": [
+    {"id": "R-001", "rule": "契约版本与 plugin.json / README / UPGRADE / SKILL / market_score.py 一致", "check": "check2_version + validate_contract", "replay": "包外沙箱门禁（不随包分发）：python3 04-门禁/test_candidate.py ｜ 包内对账：python3 skills/opc-market-toolkit/scripts/validate_contract.py"},
+    {"id": "R-002", "rule": "打分维度、权重、分级阈值、闸门阈值只从 contract.json 派生", "check": "validate_contract.scoring", "replay": "python3 .../scripts/validate_contract.py"},
+    {"id": "R-003", "rule": "缺任一整块标「未评估」，不参与分级排名", "check": "dual_proof 负向用例", "replay": "python3 skills/opc-market-toolkit/scripts/dual_proof.py"},
+    {"id": "R-004", "rule": "每条模板必含契约登记的 required_sections", "check": "validate_contract.templates", "replay": "python3 .../scripts/validate_contract.py"},
+    {"id": "R-005", "rule": "Phase 0–5 各有输入、输出、出口 gate，且产物先落盘再进下一阶段", "check": "validate_contract.phases", "replay": "python3 .../scripts/validate_contract.py"},
+    {"id": "R-006", "rule": "STATUS 8 字段齐全且 next_stage == last_completed_stage + 1", "check": "run_state --self-test", "replay": "python3 .../scripts/run_state.py --self-test"},
+    {"id": "R-007", "rule": "单 agent 直调强制套用对应模板", "check": "check9_direct_call", "replay": "包外沙箱门禁（不随包分发）：python3 04-门禁/test_candidate.py"},
+    {"id": "R-008", "rule": "包内不含第三方素材本体、不含第三方包名、不含本机绝对路径", "check": "check1/check3", "replay": "包外沙箱门禁（不随包分发）：python3 04-门禁/test_candidate.py"},
+    {"id": "R-009", "rule": "门禁判据只追加不放宽，新增判据同轮补绿红双证", "check": "dual_proof", "replay": "python3 skills/opc-market-toolkit/scripts/dual_proof.py"},
+    {"id": "R-010", "rule": "源码与可分发 zip 逐条目 sha256 一致", "check": "package_verify", "replay": "包外沙箱门禁（不随包分发）：python3 04-门禁/package_verify.py"},
+    {"id": "R-011", "rule": "立项建议卡交接物 7 字段齐全、可溯源、推荐机会等于打分 rank=1，并带非真机声明", "check": "validate_contract.extension_contracts + downstream_handoff.self_test", "replay": "python3 .../scripts/downstream_handoff.py --self-test"},
+    {"id": "R-012", "rule": "平台结构合规按官方字段规范机检，defaultInitPrompt 一致性按 error 收紧", "check": "validate_platform.run_checks", "replay": "python3 .../scripts/validate_platform.py --self-test"},
+    {"id": "R-013", "rule": "[E#] 证据编号连续、来源标注非空、未找到与假设项单独计数", "check": "evidence_probe.probe", "replay": "python3 .../scripts/evidence_probe.py --self-test"},
+    {"id": "R-014", "rule": "阈值敏感性读数须显式标注 synthetic，且提供空白真实数据采集模板", "check": "validate_contract.extension_contracts", "replay": "python3 .../scripts/threshold_sensitivity.py --self-test"},
+    {"id": "R-015", "rule": "契约级联调与合成数据不得冒充真机联调或真实市场结论", "check": "check15_claims", "replay": "包外沙箱门禁（不随包分发）：python3 04-门禁/test_candidate.py"}
+  ],
+  "downstream": {
+    "mode": "contract-level",
+    "not_real_integration": true,
+    "required_fields": ["目标客户", "核心痛点", "交付物", "收入模式", "主要成本", "你的不可替代点", "最大风险"],
+    "extended_fields": ["定价与结构", "关键动作"],
+    "validation_7d": ["动作", "成功标准", "失败信号", "转向"],
+    "adapter": "scripts/downstream_handoff.py",
+    "score_source": "p4-score-result.json",
+    "field_mapping_required": true,
+    "note": "下游包安装态联调尚未执行；仅验证字段契约与机器可读交接物，不宣称端到端打通"
+  },
+  "platform": {
+    "spec_sources": ["平台官方字段规范（expert-manager 内置快照）", "SKILL.md 官方文档", "平台官方校验器"],
+    "category_id_count": 12,
+    "tags_count": 3,
+    "quick_prompts_count": 3,
+    "default_init_prompt_level": "error",
+    "json_schema_available": false,
+    "validator": "scripts/validate_platform.py",
+    "note": "平台未提供 plugin.json 的 JSON Schema 文件；采用字段规范快照 + 官方校验器隔离实跑"
+  },
+  "verification": {
+    "evidence_probe": "scripts/evidence_probe.py",
+    "threshold_analysis": "scripts/threshold_sensitivity.py",
+    "real_data_template": "examples/real-data-template.csv",
+    "synthetic_label_required": true,
+    "sample_scope": "证据表结构自检（编号连续、来源标注齐全），不读取任何本机目录",
+    "three_tiers": ["实测", "静态推断（合成数据）", "推断待验证"]
+  },
+  "deadlink_exempt": [],
+  "boundaries": {
+    "no_fabrication": "不虚构市场数据、政策条款与文号、真实人物与机构、金额与个人/单位信息",
+    "evidence_tiers": ["用户口述", "会话资料", "公开检索", "合理推断"],
+    "three_states": ["已验证", "建议", "待确认"],
+    "disclaimer_required": true,
+    "external_asset_rule": "先查后调、不可用标「未找到」、不虚构可用",
+    "third_party_in_package": false
+  }
+}

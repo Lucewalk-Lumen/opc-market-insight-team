@@ -1,0 +1,24 @@
+{
+  "_note": "虚构演示数据的期望读数，仅用于链路自检，不是任何真实市场结论。",
+  "total": 3,
+  "evaluated": 2,
+  "unevaluated": ["演示机会C-缺块"],
+  "ranked_first": "演示机会A-完整",
+  "gate_triggered": ["演示机会B-闸门"],
+  "expected_artifacts": [
+    "STATUS.md",
+    "p0-task-brief.md",
+    "p1-evidence-chassis.md",
+    "p1-evidence-probe.json",
+    "p2-user-persona.md",
+    "p3-pain-matrix.md",
+    "p3-competition-map.md",
+    "p4-opportunity-scorecard.md",
+    "p4-score-output.txt",
+    "p4-score-result.json",
+    "p5-handoff.json",
+    "p5-threshold.json",
+    "市场需求与机会分析报告.md",
+    "假设与缺口总表.md"
+  ]
+}

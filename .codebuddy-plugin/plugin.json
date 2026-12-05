@@ -1,0 +1,119 @@
+{
+  "name": "opc-market-insight-team",
+  "version": "2.0.0",
+  "description": "A six-role market-demand insight crew for One-Person Company (OPC) founders: target-user identification, pain-point mining, competitive landscape assessment, and opportunity discovery — grounded in the founder's own materials and reusable assets for evidence-backed, OPC-feasible opportunities.",
+  "author": {
+    "name": "songwei"
+  },
+  "agents": [
+    "./agents/opc-market-insight-team-team-lead.md",
+    "./agents/opc-user-researcher.md",
+    "./agents/opc-pain-miner.md",
+    "./agents/opc-competition-analyst.md",
+    "./agents/opc-opportunity-scout.md",
+    "./agents/opc-knowledge-curator.md"
+  ],
+  "skills": ["./skills/opc-market-toolkit"],
+
+  "expertType": "team",
+  "agentName": "opc-market-insight-team-team-lead",
+  "teamInfo": {
+    "leadAgent": "opc-market-insight-team-team-lead",
+    "memberAgents": [
+      "opc-user-researcher",
+      "opc-pain-miner",
+      "opc-competition-analyst",
+      "opc-opportunity-scout",
+      "opc-knowledge-curator"
+    ]
+  },
+
+  "displayName": {
+    "en": "OPC Market Demand Insight Crew",
+    "zh": "OPC市场立项团"
+  },
+  "profession": {
+    "en": "OPC Market Demand Insight Crew",
+    "zh": "OPC市场立项团"
+  },
+  "displayDescription": {
+    "en": "Runs end-to-end market-demand analysis, opportunity assessment and execution delivery for one-person companies: produces an analysis report and a launch-ready project card with traceable evidence.",
+    "zh": "为一人公司完成市场需求分析、机会评估与执行交付：产出分析报告与立项建议卡，证据可复核。"
+  },
+  "avatar": "avatars/team.png",
+  "categoryId": "12-IndustryConsultant",
+  "defaultInitPrompt": {
+    "en": "I have a skill or some resources but I'm not sure the market needs them. Run a complete OPC market-demand and opportunity analysis for me.",
+    "zh": "我有一项技能或一些资源，但不确定市场有没有人真的需要。帮我做一次完整的 OPC 市场需求与机会分析。"
+  },
+  "plugin": "opc-market-insight-team",
+  "tags": [
+    { "en": "Market Demand Analysis", "zh": "市场需求分析" },
+    { "en": "Opportunity Discovery & Scoping", "zh": "机会发现与立项" },
+    { "en": "One-Person Company Startup", "zh": "一人公司创业" }
+  ],
+  "quickPrompts": [
+    {
+      "en": "I have a skill or some resources but I'm not sure the market needs them. Run a complete OPC market-demand and opportunity analysis for me.",
+      "zh": "我有一项技能或一些资源，但不确定市场有没有人真的需要。帮我做一次完整的 OPC 市场需求与机会分析。"
+    },
+    {
+      "en": "Help me identify exactly who my target users are for this direction and draw a clear persona.",
+      "zh": "帮我识别我这个方向最该服务的目标用户是谁，画出清晰的画像。"
+    },
+    {
+      "en": "What competitors and substitutes already exist in this space, and is there a gap I can break into?",
+      "zh": "这个赛道现在有哪些竞品和替代方案？我有没有可以切入的空白？"
+    }
+  ],
+  "members": [
+    {
+      "id": "opc-market-insight-team-team-lead",
+      "name": { "en": "Si Cha", "zh": "司察" },
+      "displayName": { "en": "Si Cha", "zh": "司察" },
+      "profession": { "en": "Team Lead", "zh": "主理人" },
+      "avatar": "avatars/opc-market-insight-team-team-lead.png",
+      "role": "lead"
+    },
+    {
+      "id": "opc-user-researcher",
+      "name": { "en": "Yu Zhong", "zh": "喻众" },
+      "displayName": { "en": "Yu Zhong", "zh": "喻众" },
+      "profession": { "en": "User Research Lead", "zh": "用户研究官" },
+      "avatar": "avatars/opc-user-researcher.png",
+      "role": "member"
+    },
+    {
+      "id": "opc-pain-miner",
+      "name": { "en": "Xin Che", "zh": "辛彻" },
+      "displayName": { "en": "Xin Che", "zh": "辛彻" },
+      "profession": { "en": "Pain Point Mining Lead", "zh": "痛点挖掘官" },
+      "avatar": "avatars/opc-pain-miner.png",
+      "role": "member"
+    },
+    {
+      "id": "opc-competition-analyst",
+      "name": { "en": "Gu Heng", "zh": "顾衡" },
+      "displayName": { "en": "Gu Heng", "zh": "顾衡" },
+      "profession": { "en": "Competition Analyst", "zh": "竞争分析官" },
+      "avatar": "avatars/opc-competition-analyst.png",
+      "role": "member"
+    },
+    {
+      "id": "opc-opportunity-scout",
+      "name": { "en": "Ji Yu", "zh": "纪遇" },
+      "displayName": { "en": "Ji Yu", "zh": "纪遇" },
+      "profession": { "en": "Opportunity Discovery Lead", "zh": "机会发现官" },
+      "avatar": "avatars/opc-opportunity-scout.png",
+      "role": "member"
+    },
+    {
+      "id": "opc-knowledge-curator",
+      "name": { "en": "Zhen Ji", "zh": "甄籍" },
+      "displayName": { "en": "Zhen Ji", "zh": "甄籍" },
+      "profession": { "en": "Knowledge & Evidence Curator", "zh": "知识证据官" },
+      "avatar": "avatars/opc-knowledge-curator.png",
+      "role": "member"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "name": "演示机会A-完整",
+    "market": 4,
+    "pain": 5,
+    "gap": 4,
+    "willingness": 5,
+    "marketSize": 4,
+    "competitionFriend": 5,
+    "profit": 4,
+    "resourceMatch": 5,
+    "growth": 3,
+    "risk": 4
+  },
+  {
+    "name": "演示机会B-闸门",
+    "market": 4,
+    "pain": 4,
+    "gap": 3,
+    "willingness": 4,
+    "marketSize": 4,
+    "competitionFriend": 3,
+    "profit": 3,
+    "resourceMatch": 1,
+    "growth": 3,
+    "risk": 4
+  },
+  {
+    "name": "演示机会C-缺块",
+    "market": 3,
+    "pain": 3,
+    "gap": 3,
+    "willingness": 3
+  }
+]

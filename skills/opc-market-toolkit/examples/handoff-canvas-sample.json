@@ -1,0 +1,40 @@
+{
+  "_note": "虚构演示数据，仅展示立项建议卡 7+2 字段与溯源映射的形态，不构成任何市场结论。",
+  "source_run_id": "演示-run-id",
+  "recommended_opportunity": {
+    "name": "演示机会A-完整",
+    "grade": "S",
+    "score_source": "p4-score-result.json"
+  },
+  "business_model_canvas": {
+    "目标客户": "演示-目标客户",
+    "核心痛点": "演示-核心痛点",
+    "交付物": "演示-交付物",
+    "收入模式": "演示-收入模式",
+    "主要成本": "演示-主要成本",
+    "你的不可替代点": "演示-不可替代点",
+    "最大风险": "演示-最大风险"
+  },
+  "extended_canvas": {
+    "定价与结构": "演示-定价与结构",
+    "关键动作": "演示-关键动作"
+  },
+  "validation_7d": {
+    "动作": "演示-7天验证动作",
+    "成功标准": "演示-成功标准",
+    "失败信号": "演示-失败信号",
+    "转向": "演示-失败后转向"
+  },
+  "evidence_refs": ["[E1]"],
+  "assumptions": ["H1", "G1"],
+  "field_mapping": {
+    "目标客户": {"source": "p2-user-persona.md", "section": "1"},
+    "核心痛点": {"source": "p3-pain-matrix.md", "section": "1"},
+    "交付物": {"source": "p4-opportunity-scorecard.md", "section": "1"},
+    "收入模式": {"source": "p4-opportunity-scorecard.md", "section": "5"},
+    "主要成本": {"source": "p4-opportunity-scorecard.md", "section": "5"},
+    "你的不可替代点": {"source": "p3-competition-map.md", "section": "4"},
+    "最大风险": {"source": "p4-opportunity-scorecard.md", "section": "4"}
+  },
+  "disclaimer": "本交接物为契约级产物，需下游包安装后实测接手；生成 JSON 不等于端到端打通。"
+}
